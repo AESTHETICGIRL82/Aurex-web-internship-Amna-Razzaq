@@ -455,12 +455,12 @@ h2 {
   align-items: stretch;
   gap: 22px;
 }
-
+p
 .project-card {
   position: relative;
-
   display: flex;
   flex-direction: column;
+  align-items: center;
 
   min-height: 260px;
   padding: 24px;
@@ -525,9 +525,8 @@ h2 {
 
 
 .project-card p {
-  flex-grow: 1;
-  margin-top: 0;
-  margin-bottom: 0;
+  margin: 0;
+  padding: 0;
 
   color: var(--muted);
   font-size: 0.92rem;
@@ -962,7 +961,6 @@ textarea:focus-visible,
     transform 0.2s ease,
     border-color 0.2s ease;
 }
-
 .project-link:hover,
 .project-link:focus-visible {
   border-color: var(--primary);
