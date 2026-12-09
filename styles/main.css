@@ -12,10 +12,7 @@
   --header-height: 84px;
 }
 
-/* ========================================
-   Base Styles
-======================================== */
-
+/* Base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -51,10 +48,7 @@ textarea {
   font: inherit;
 }
 
-/* ========================================
-   Header
-======================================== */
-
+/* Header */
 header {
   position: sticky;
   top: 0;
@@ -75,8 +69,8 @@ header {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-shrink: 0;
+  gap: 10px;
 }
 
 .profile-pic {
@@ -103,10 +97,7 @@ h1 {
   letter-spacing: 0.4px;
 }
 
-/* ========================================
-   Desktop Navigation
-======================================== */
-
+/* Desktop navigation */
 nav {
   display: flex;
   align-items: center;
@@ -137,25 +128,23 @@ nav a:focus-visible {
   transform: translateY(-2px);
 }
 
-/* ========================================
-   Mobile Menu Button
-======================================== */
-
+/* Mobile menu button */
 .menu-toggle {
+  position: relative;
+  z-index: 1400;
+
   display: none;
   flex-direction: column;
   justify-content: space-between;
 
   width: 32px;
   height: 24px;
-  margin-left: auto;
+  margin: 0 0 0 auto;
   padding: 0;
 
   border: 0;
   background: transparent;
   cursor: pointer;
-  position: relative;
-  z-index: 1400;
 }
 
 .menu-toggle span {
@@ -183,10 +172,14 @@ nav a:focus-visible {
   transform: translateY(-10px) rotate(-45deg);
 }
 
-/* ========================================
-   Welcome Message
-======================================== */
+.menu-toggle:hover,
+.menu-toggle:active {
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
 
+/* Welcome message */
 .welcome-message {
   display: flex;
   justify-content: center;
@@ -209,10 +202,7 @@ nav a:focus-visible {
   text-align: center;
 }
 
-/* ========================================
-   Main Layout
-======================================== */
-
+/* Main layout */
 main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,17 +238,12 @@ main {
   grid-area: contact;
 }
 
-/* Prevent sticky header from covering linked sections */
-
 main section[id],
 .journey-grid[id] {
   scroll-margin-top: var(--header-height);
 }
 
-/* ========================================
-   Shared Section Styles
-======================================== */
-
+/* Shared sections */
 section {
   min-width: 0;
   padding: 24px;
@@ -268,11 +253,6 @@ section {
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-
-/*
-  Sections remain stable.
-  Only smaller cards receive hover movement.
-*/
 
 main section:hover,
 main section:focus-visible {
@@ -314,10 +294,7 @@ h2 {
   line-height: 1.6;
 }
 
-/* ========================================
-   About Section
-======================================== */
-
+/* About */
 .about-section {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
@@ -396,10 +373,7 @@ h2 {
   transform: scale(1.04);
 }
 
-/* ========================================
-   Skills
-======================================== */
-
+/* Skills */
 .skills-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -445,24 +419,22 @@ h2 {
   line-height: 1.5;
 }
 
-/* ========================================
-   Projects
-======================================== */
-
+/* Projects */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: start;
   gap: 22px;
 }
-p
+
 .project-card {
   position: relative;
+
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-self: start;
 
-  min-height: 260px;
+  min-height: 0;
   padding: 24px;
   overflow: hidden;
 
@@ -523,20 +495,46 @@ p
   font-size: 1.15rem;
 }
 
-
 .project-card p {
-  margin: 0;
-  padding: 0;
-
+  margin-top: 0;
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.6;
 }
 
-/* ========================================
-   Education and Experience
-======================================== */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
+  width: fit-content;
+  margin: 18px auto 0;
+  padding: 9px 14px;
+
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 9px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Education and experience */
 .journey-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -584,10 +582,7 @@ p
   font-size: 0.9rem;
 }
 
-/* ========================================
-   Contact
-======================================== */
-
+/* Contact */
 .contact-section {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -613,10 +608,7 @@ p
   min-width: 0;
 }
 
-/* ========================================
-   Form
-======================================== */
-
+/* Form */
 form fieldset {
   min-width: 0;
   padding: 24px;
@@ -698,10 +690,7 @@ button:active {
   transform: scale(0.96);
 }
 
-/* ========================================
-   Footer
-======================================== */
-
+/* Footer */
 footer {
   padding: 20px 10px 28px;
   color: var(--muted);
@@ -709,10 +698,7 @@ footer {
   text-align: center;
 }
 
-/* ========================================
-   Focus Styles
-======================================== */
-
+/* Focus styles */
 nav a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -723,10 +709,7 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
-/* ========================================
-   Tablet Layout
-======================================== */
-
+/* Tablet */
 @media (max-width: 900px) {
   :root {
     --header-height: 76px;
@@ -842,6 +825,10 @@ textarea:focus-visible,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .journey-grid {
     grid-template-columns: 1fr;
   }
@@ -856,10 +843,7 @@ textarea:focus-visible,
   }
 }
 
-/* ========================================
-   Mobile Layout
-======================================== */
-
+/* Mobile */
 @media (max-width: 600px) {
   :root {
     --header-height: 64px;
@@ -920,10 +904,6 @@ textarea:focus-visible,
     min-height: auto;
   }
 
-  .project-card {
-    min-height: 240px;
-  }
-
   .project-card:hover,
   .project-card:focus-visible {
     transform: translateY(-3px);
@@ -938,33 +918,14 @@ textarea:focus-visible,
     padding: 18px;
   }
 }
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 
-  width: fit-content;
-  margin: auto auto 0;
-  padding: 9px 14px;
-
-  border: 1px solid rgba(79, 70, 229, 0.18);
-  border-radius: 9px;
-  background: #eef0ff;
-  color: var(--primary);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-decoration: none;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease,
-    border-color 0.2s ease;
-}
-.project-link:hover,
-.project-link:focus-visible {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: #ffffff;
-  transform: translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
