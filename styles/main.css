@@ -12,7 +12,7 @@
   --header-height: 84px;
 }
 
-/* Base */
+/* Base styles */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -294,7 +294,7 @@ h2 {
   line-height: 1.6;
 }
 
-/* About */
+/* About section */
 .about-section {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
@@ -423,7 +423,8 @@ h2 {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  align-items: start;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 22px;
 }
 
@@ -432,7 +433,7 @@ h2 {
 
   display: flex;
   flex-direction: column;
-  align-self: start;
+  align-self: stretch;
 
   min-height: 0;
   padding: 24px;
@@ -524,6 +525,10 @@ h2 {
     color 0.2s ease,
     transform 0.2s ease,
     border-color 0.2s ease;
+}
+
+.project-card .project-link {
+  margin-top: auto;
 }
 
 .project-link:hover,
@@ -709,7 +714,7 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
-/* Tablet */
+/* Tablet layout */
 @media (max-width: 900px) {
   :root {
     --header-height: 76px;
@@ -843,7 +848,7 @@ textarea:focus-visible,
   }
 }
 
-/* Mobile */
+/* Mobile layout */
 @media (max-width: 600px) {
   :root {
     --header-height: 64px;
@@ -919,6 +924,7 @@ textarea:focus-visible,
   }
 }
 
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
